@@ -1,5 +1,7 @@
 # Mediation Online · 在线调解
 
+**English** | [中文](#中文)
+
 > Case management for a people's mediation committee: intake, parties, hearings, and the six
 > documents a mediation case produces — generated from Word templates instead of retyped.
 > Spring Boot + MyBatis + Vue 2, built on the RuoYi-Vue scaffold.
@@ -72,3 +74,32 @@ empty credentials — fill them in locally, and do not commit them back.
 - **Credentials removed.** The original configuration pointed at a remote MySQL and Redis with
   plaintext passwords; this copy has loopback placeholders and no passwords.
 - **No build output.** `target/` and `ruoyi-ui/dist/` are excluded.
+
+---
+
+## 中文
+
+人民调解委员会的案件管理：受理、当事人、案号、听证，以及一个案子必然产生的六份文书——由模板
+生成，而不是重新打字。Spring Boot + MyBatis + Vue 2，基于 RuoYi-Vue 脚手架。
+
+**为什么做这个**：调解案子单看都不大，叠起来全是纸。每个案子最后都是同一套文书：申请书、受理
+登记表、调查笔录、调解笔录、协议书、回访记录。每一份都要重复当事人的姓名、身份证号、住址和
+案号。实际做法是照着手工档案重新敲一遍，案号靠人手编——错误就出在这。
+
+这个平台一个案子只录一次，六份文书都从这份记录渲染；案号由系统分配。
+
+| 模块 | 行为 |
+|---|---|
+| 案件受理 | 案件类型、来源、承办委员会、当事人（申请人/被申请人，自然人/法人） |
+| 案号 | 按可配置规则分配，例如 `示例×人调（2026）01号` |
+| 当事人 | 自然人/法人，含证件号、住址、联系方式、代理人 |
+| 文书 | 六份模板渲染成 Word：调解申请书、民间纠纷受理登记表、调查笔录、调解笔录、人民调解协议书、回访记录 |
+| 签名 | 采集签名图片并附加到生成的协议书上 |
+| 案件工作台 | 一个案子一屏：文书、证据材料、时间线 |
+| 模板 | 模板是可编辑的记录而不是磁盘文件，委员会改措辞不用发版 |
+| 回访 | 协议签订后的回访记录，关联回案件 |
+
+**关于本仓库**：基于 RuoYi-Vue 3.8.5（MIT），脚手架部分（认证、菜单、字典、代码生成）是上游
+工作；`ruoyi-biz/` 和文书模板是本项目写的。机构名已替换成 `示例市`，不含任何案件数据、身份证
+号或联系方式；原来的远程 MySQL/Redis 明文口令也已清除，配置里只留本机占位。`target/`、
+`ruoyi-ui/dist/` 不纳入版本库。
