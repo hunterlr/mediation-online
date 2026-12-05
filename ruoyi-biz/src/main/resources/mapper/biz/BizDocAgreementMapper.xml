@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizDocAgreementMapper">
+
+    <resultMap type="BizDocAgreement" id="BizDocAgreementResult">
+        <result property="id" column="id"/>
+        <result property="caseid" column="caseid"/>
+        <result property="sno" column="sno"/>
+        <result property="introduction" column="introduction"/>
+        <result property="agreement" column="agreement"/>
+        <result property="partersign" column="partersign"/>
+        <result property="parterfinger" column="parterfinger"/>
+        <result property="mediatersign" column="mediatersign"/>
+        <result property="mediaterfinger" column="mediaterfinger"/>
+        <result property="inputorsign" column="inputorsign"/>
+        <result property="inputorfinger" column="inputorfinger"/>
+        <result property="agreedate" column="agreedate"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectBizDocAgreementVo">
+        select id, caseid, sno, introduction, agreement, partersign, parterfinger, mediatersign, mediaterfinger, inputorsign, inputorfinger, agreedate, remark, create_by, create_time, update_by, update_time from biz_doc_agreement
+    </sql>
+
+    <select id="selectBizDocAgreementList" parameterType="BizDocAgreement" resultMap="BizDocAgreementResult">
+        <include refid="selectBizDocAgreementVo"/>
+        <where>
+            <if test="caseid != null  and caseid != ''">and caseid = #{caseid}</if>
+            <if test="sno != null  and sno != ''">and sno = #{sno}</if>
+            <if test="introduction != null  and introduction != ''">and introduction = #{introduction}</if>
+            <if test="agreement != null  and agreement != ''">and agreement = #{agreement}</if>
+            <if test="partersign != null  and partersign != ''">and partersign = #{partersign}</if>
+            <if test="parterfinger != null  and parterfinger != ''">and parterfinger = #{parterfinger}</if>
+            <if test="mediatersign != null  and mediatersign != ''">and mediatersign = #{mediatersign}</if>
+            <if test="mediaterfinger != null  and mediaterfinger != ''">and mediaterfinger = #{mediaterfinger}</if>
+            <if test="inputorsign != null  and inputorsign != ''">and inputorsign = #{inputorsign}</if>
+            <if test="inputorfinger != null  and inputorfinger != ''">and inputorfinger = #{inputorfinger}</if>
+            <if test="agreedate != null  and agreedate != ''">and agreedate = #{agreedate}</if>
+        </where>
+    </select>
+
+    <select id="selectBizDocAgreementById" parameterType="String" resultMap="BizDocAgreementResult">
+        <include refid="selectBizDocAgreementVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selecttable5CaseId" parameterType="String" resultMap="BizDocAgreementResult">
+        <include refid="selectBizDocAgreementVo"/>
+        where caseid = #{caseid}
+    </select>
+
+
+    <insert id="insertBizDocAgreement" parameterType="BizDocAgreement">
+        insert into biz_doc_agreement
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseid != null">caseid,</if>
+            <if test="sno != null">sno,</if>
+            <if test="introduction != null">introduction,</if>
+            <if test="agreement != null">agreement,</if>
+            <if test="partersign != null">partersign,</if>
+            <if test="parterfinger != null">parterfinger,</if>
+            <if test="mediatersign != null">mediatersign,</if>
+            <if test="mediaterfinger != null">mediaterfinger,</if>
+            <if test="inputorsign != null">inputorsign,</if>
+            <if test="inputorfinger != null">inputorfinger,</if>
+            <if test="agreedate != null">agreedate,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseid != null">#{caseid},</if>
+            <if test="sno != null">#{sno},</if>
+            <if test="introduction != null">#{introduction},</if>
+            <if test="agreement != null">#{agreement},</if>
+            <if test="partersign != null">#{partersign},</if>
+            <if test="parterfinger != null">#{parterfinger},</if>
+            <if test="mediatersign != null">#{mediatersign},</if>
+            <if test="mediaterfinger != null">#{mediaterfinger},</if>
+            <if test="inputorsign != null">#{inputorsign},</if>
+            <if test="inputorfinger != null">#{inputorfinger},</if>
+            <if test="agreedate != null">#{agreedate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizDocAgreement" parameterType="BizDocAgreement">
+        update biz_doc_agreement
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseid != null">caseid = #{caseid},</if>
+            <if test="sno != null">sno = #{sno},</if>
+            <if test="introduction != null">introduction = #{introduction},</if>
+            <if test="agreement != null">agreement = #{agreement},</if>
+            <if test="partersign != null">partersign = #{partersign},</if>
+            <if test="parterfinger != null">parterfinger = #{parterfinger},</if>
+            <if test="mediatersign != null">mediatersign = #{mediatersign},</if>
+            <if test="mediaterfinger != null">mediaterfinger = #{mediaterfinger},</if>
+            <if test="inputorsign != null">inputorsign = #{inputorsign},</if>
+            <if test="inputorfinger != null">inputorfinger = #{inputorfinger},</if>
+            <if test="agreedate != null">agreedate = #{agreedate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizDocAgreementById" parameterType="String">
+        delete from biz_doc_agreement where id = #{id}
+    </delete>
+
+    <delete id="deleteBizDocAgreementByIds" parameterType="String">
+        delete from biz_doc_agreement where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

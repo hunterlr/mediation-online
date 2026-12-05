@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizDocMediatebookMapper">
+
+    <resultMap type="BizDocMediatebook" id="BizDocMediatebookResult">
+        <result property="id"    column="id"    />
+        <result property="caseid"    column="caseid"    />
+        <result property="introduction"    column="introduction"    />
+        <result property="appitem"    column="appitem"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="applicantfinger"    column="applicantfinger"    />
+        <result property="appdate"    column="appdate"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBizDocMediatebookVo">
+        select id, caseid, introduction, appitem, applicant, applicantfinger, appdate, remark, create_by, create_time, update_by, update_time from biz_doc_mediatebook
+    </sql>
+
+    <select id="selectBizDocMediatebookList" parameterType="BizDocMediatebook" resultMap="BizDocMediatebookResult">
+        <include refid="selectBizDocMediatebookVo"/>
+        <where>
+            <if test="caseid != null  and caseid != ''"> and caseid = #{caseid}</if>
+            <if test="introduction != null  and introduction != ''"> and introduction = #{introduction}</if>
+            <if test="appitem != null  and appitem != ''"> and appitem = #{appitem}</if>
+            <if test="applicant != null  and applicant != ''"> and applicant = #{applicant}</if>
+            <if test="applicantfinger != null  and applicantfinger != ''"> and applicantfinger = #{applicantfinger}</if>
+            <if test="appdate != null  and appdate != ''"> and appdate = #{appdate}</if>
+        </where>
+    </select>
+
+    <select id="selectBizDocMediatebookById" parameterType="String" resultMap="BizDocMediatebookResult">
+        <include refid="selectBizDocMediatebookVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectBizDocMediatebookByCaseId" parameterType="String" resultMap="BizDocMediatebookResult">
+        <include refid="selectBizDocMediatebookVo"/>
+        where caseid = #{caseid}
+    </select>
+
+    <insert id="insertBizDocMediatebook" parameterType="BizDocMediatebook">
+        insert into biz_doc_mediatebook
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseid != null">caseid,</if>
+            <if test="introduction != null">introduction,</if>
+            <if test="appitem != null">appitem,</if>
+            <if test="applicant != null">applicant,</if>
+            <if test="applicantfinger != null">applicantfinger,</if>
+            <if test="appdate != null">appdate,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseid != null">#{caseid},</if>
+            <if test="introduction != null">#{introduction},</if>
+            <if test="appitem != null">#{appitem},</if>
+            <if test="applicant != null">#{applicant},</if>
+            <if test="applicantfinger != null">#{applicantfinger},</if>
+            <if test="appdate != null">#{appdate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizDocMediatebook" parameterType="BizDocMediatebook">
+        update biz_doc_mediatebook
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseid != null">caseid = #{caseid},</if>
+            <if test="introduction != null">introduction = #{introduction},</if>
+            <if test="appitem != null">appitem = #{appitem},</if>
+            <if test="applicant != null">applicant = #{applicant},</if>
+            <if test="applicantfinger != null">applicantfinger = #{applicantfinger},</if>
+            <if test="appdate != null">appdate = #{appdate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizDocMediatebookById" parameterType="String">
+        delete from biz_doc_mediatebook where id = #{id}
+    </delete>
+
+    <delete id="deleteBizDocMediatebookByIds" parameterType="String">
+        delete from biz_doc_mediatebook where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

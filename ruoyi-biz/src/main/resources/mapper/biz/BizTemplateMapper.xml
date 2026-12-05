@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizTemplateMapper">
+    
+    <resultMap type="BizTemplate" id="BizTemplateResult">
+        <result property="templateId"    column="template_id"    />
+        <result property="templateType"    column="template_type"    />
+        <result property="status"    column="status"    />
+        <result property="templateFile"    column="template_file"    />
+        <result property="originalFilename"    column="original_filename"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBizTemplateVo">
+        select template_id, template_type, status, template_file, original_filename, create_by, create_time, update_by, update_time, remark from biz_template
+    </sql>
+
+    <select id="selectBizTemplateList" parameterType="BizTemplate" resultMap="BizTemplateResult">
+        <include refid="selectBizTemplateVo"/>
+        <where>  
+            <if test="templateType != null  and templateType != ''"> and template_type = #{templateType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="templateFile != null  and templateFile != ''"> and template_file = #{templateFile}</if>
+            <if test="originalFilename != null  and originalFilename != ''"> and original_filename = #{originalFilename}</if>
+        </where>
+    </select>
+    
+    <select id="selectBizTemplateByTemplateId" parameterType="Long" resultMap="BizTemplateResult">
+        <include refid="selectBizTemplateVo"/>
+        where template_id = #{templateId}
+    </select>
+        
+    <insert id="insertBizTemplate" parameterType="BizTemplate" useGeneratedKeys="true" keyProperty="templateId">
+        insert into biz_template
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="templateType != null">template_type,</if>
+            <if test="status != null">status,</if>
+            <if test="templateFile != null and templateFile != ''">template_file,</if>
+            <if test="originalFilename != null and originalFilename != ''">original_filename,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="templateType != null">#{templateType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="templateFile != null and templateFile != ''">#{templateFile},</if>
+            <if test="originalFilename != null and originalFilename != ''">#{originalFilename},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBizTemplate" parameterType="BizTemplate">
+        update biz_template
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="templateType != null">template_type = #{templateType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="templateFile != null and templateFile != ''">template_file = #{templateFile},</if>
+            <if test="originalFilename != null and originalFilename != ''">original_filename = #{originalFilename},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where template_id = #{templateId}
+    </update>
+
+    <delete id="deleteBizTemplateByTemplateId" parameterType="Long">
+        delete from biz_template where template_id = #{templateId}
+    </delete>
+
+    <delete id="deleteBizTemplateByTemplateIds" parameterType="String">
+        delete from biz_template where template_id in 
+        <foreach item="templateId" collection="array" open="(" separator="," close=")">
+            #{templateId}
+        </foreach>
+    </delete>
+</mapper>

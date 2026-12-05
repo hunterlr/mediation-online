@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizDocRegistformMapper">
+
+    <resultMap type="BizDocRegistform" id="BizDocRegistformResult">
+        <result property="id"    column="id"    />
+        <result property="caseid"    column="caseid"    />
+        <result property="introduction"    column="introduction"    />
+        <result property="agreedate"    column="agreedate"    />
+        <result property="agreement"    column="agreement"    />
+        <result property="infordate"    column="infordate"    />
+        <result property="informed"    column="informed"    />
+        <result property="inputor"    column="inputor"    />
+        <result property="inputorfinger"    column="inputorfinger"    />
+        <result property="inputdate"    column="inputdate"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBizDocRegistformVo">
+        select id, caseid, introduction, agreedate, agreement, infordate, informed, inputor, inputorfinger, inputdate, remark, create_by, create_time, update_by, update_time from biz_doc_registform
+    </sql>
+
+    <select id="selectBizDocRegistformList" parameterType="BizDocRegistform" resultMap="BizDocRegistformResult">
+        <include refid="selectBizDocRegistformVo"/>
+        <where>
+            <if test="caseid != null  and caseid != ''"> and caseid = #{caseid}</if>
+            <if test="introduction != null  and introduction != ''"> and introduction = #{introduction}</if>
+            <if test="agreedate != null  and agreedate != ''"> and agreedate = #{agreedate}</if>
+            <if test="agreement != null  and agreement != ''"> and agreement = #{agreement}</if>
+            <if test="infordate != null  and infordate != ''"> and infordate = #{infordate}</if>
+            <if test="informed != null  and informed != ''"> and informed = #{informed}</if>
+            <if test="inputor != null  and inputor != ''"> and inputor = #{inputor}</if>
+            <if test="inputorfinger != null  and inputorfinger != ''"> and inputorfinger = #{inputorfinger}</if>
+            <if test="inputdate != null  and inputdate != ''"> and inputdate = #{inputdate}</if>
+        </where>
+    </select>
+
+    <select id="selectBizDocRegistformById" parameterType="String" resultMap="BizDocRegistformResult">
+        <include refid="selectBizDocRegistformVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selecttable2CaseId" parameterType="String" resultMap="BizDocRegistformResult">
+        <include refid="selectBizDocRegistformVo"/>
+        where caseid = #{caseid}
+    </select>
+
+
+
+    <insert id="insertBizDocRegistform" parameterType="BizDocRegistform">
+        insert into biz_doc_registform
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseid != null">caseid,</if>
+            <if test="introduction != null">introduction,</if>
+            <if test="agreedate != null">agreedate,</if>
+            <if test="agreement != null">agreement,</if>
+            <if test="infordate != null">infordate,</if>
+            <if test="informed != null">informed,</if>
+            <if test="inputor != null">inputor,</if>
+            <if test="inputorfinger != null">inputorfinger,</if>
+            <if test="inputdate != null">inputdate,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseid != null">#{caseid},</if>
+            <if test="introduction != null">#{introduction},</if>
+            <if test="agreedate != null">#{agreedate},</if>
+            <if test="agreement != null">#{agreement},</if>
+            <if test="infordate != null">#{infordate},</if>
+            <if test="informed != null">#{informed},</if>
+            <if test="inputor != null">#{inputor},</if>
+            <if test="inputorfinger != null">#{inputorfinger},</if>
+            <if test="inputdate != null">#{inputdate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizDocRegistform" parameterType="BizDocRegistform">
+        update biz_doc_registform
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseid != null">caseid = #{caseid},</if>
+            <if test="introduction != null">introduction = #{introduction},</if>
+            <if test="agreedate != null">agreedate = #{agreedate},</if>
+            <if test="agreement != null">agreement = #{agreement},</if>
+            <if test="infordate != null">infordate = #{infordate},</if>
+            <if test="informed != null">informed = #{informed},</if>
+            <if test="inputor != null">inputor = #{inputor},</if>
+            <if test="inputorfinger != null">inputorfinger = #{inputorfinger},</if>
+            <if test="inputdate != null">inputdate = #{inputdate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizDocRegistformById" parameterType="String">
+        delete from biz_doc_registform where id = #{id}
+    </delete>
+
+    <delete id="deleteBizDocRegistformByIds" parameterType="String">
+        delete from biz_doc_registform where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizDocInvestrecordMapper">
+
+    <resultMap type="BizDocInvestrecord" id="BizDocInvestrecordResult">
+        <result property="id"    column="id"    />
+        <result property="caseid"    column="caseid"    />
+        <result property="dtime"    column="dtime"    />
+        <result property="address"    column="address"    />
+        <result property="investigator"    column="investigator"    />
+        <result property="inputor"    column="inputor"    />
+        <result property="partors"    column="partors"    />
+        <result property="respondentor"    column="respondentor"    />
+        <result property="contents"    column="contents"    />
+        <result property="responsign"    column="responsign"    />
+        <result property="responfinger"    column="responfinger"    />
+        <result property="respondate"    column="respondate"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBizDocInvestrecordVo">
+        select id, caseid, dtime, address, investigator, inputor, partors, respondentor, contents, responsign, responfinger, respondate, remark, create_by, create_time, update_by, update_time from biz_doc_investrecord
+    </sql>
+
+    <select id="selectBizDocInvestrecordList" parameterType="BizDocInvestrecord" resultMap="BizDocInvestrecordResult">
+        <include refid="selectBizDocInvestrecordVo"/>
+        <where>
+            <if test="caseid != null  and caseid != ''"> and caseid = #{caseid}</if>
+            <if test="dtime != null  and dtime != ''"> and dtime = #{dtime}</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="investigator != null  and investigator != ''"> and investigator = #{investigator}</if>
+            <if test="inputor != null  and inputor != ''"> and inputor = #{inputor}</if>
+            <if test="partors != null  and partors != ''"> and partors = #{partors}</if>
+            <if test="respondentor != null  and respondentor != ''"> and respondentor = #{respondentor}</if>
+            <if test="contents != null  and contents != ''"> and contents = #{contents}</if>
+            <if test="responsign != null  and responsign != ''"> and responsign = #{responsign}</if>
+            <if test="responfinger != null  and responfinger != ''"> and responfinger = #{responfinger}</if>
+            <if test="respondate != null  and respondate != ''"> and respondate = #{respondate}</if>
+        </where>
+    </select>
+
+    <select id="selectBizDocInvestrecordById" parameterType="String" resultMap="BizDocInvestrecordResult">
+        <include refid="selectBizDocInvestrecordVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selecttable3CaseId" parameterType="String" resultMap="BizDocInvestrecordResult">
+        <include refid="selectBizDocInvestrecordVo"/>
+        where caseid = #{caseid}
+    </select>
+
+    <insert id="insertBizDocInvestrecord" parameterType="BizDocInvestrecord">
+        insert into biz_doc_investrecord
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseid != null">caseid,</if>
+            <if test="dtime != null">dtime,</if>
+            <if test="address != null">address,</if>
+            <if test="investigator != null">investigator,</if>
+            <if test="inputor != null">inputor,</if>
+            <if test="partors != null">partors,</if>
+            <if test="respondentor != null">respondentor,</if>
+            <if test="contents != null">contents,</if>
+            <if test="responsign != null">responsign,</if>
+            <if test="responfinger != null">responfinger,</if>
+            <if test="respondate != null">respondate,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseid != null">#{caseid},</if>
+            <if test="dtime != null">#{dtime},</if>
+            <if test="address != null">#{address},</if>
+            <if test="investigator != null">#{investigator},</if>
+            <if test="inputor != null">#{inputor},</if>
+            <if test="partors != null">#{partors},</if>
+            <if test="respondentor != null">#{respondentor},</if>
+            <if test="contents != null">#{contents},</if>
+            <if test="responsign != null">#{responsign},</if>
+            <if test="responfinger != null">#{responfinger},</if>
+            <if test="respondate != null">#{respondate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizDocInvestrecord" parameterType="BizDocInvestrecord">
+        update biz_doc_investrecord
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseid != null">caseid = #{caseid},</if>
+            <if test="dtime != null">dtime = #{dtime},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="investigator != null">investigator = #{investigator},</if>
+            <if test="inputor != null">inputor = #{inputor},</if>
+            <if test="partors != null">partors = #{partors},</if>
+            <if test="respondentor != null">respondentor = #{respondentor},</if>
+            <if test="contents != null">contents = #{contents},</if>
+            <if test="responsign != null">responsign = #{responsign},</if>
+            <if test="responfinger != null">responfinger = #{responfinger},</if>
+            <if test="respondate != null">respondate = #{respondate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizDocInvestrecordById" parameterType="String">
+        delete from biz_doc_investrecord where id = #{id}
+    </delete>
+
+    <delete id="deleteBizDocInvestrecordByIds" parameterType="String">
+        delete from biz_doc_investrecord where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

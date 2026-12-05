@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizCaseMapper">
+
+    <resultMap type="BizCase" id="BizCaseResult">
+        <result property="id"    column="id"    />
+        <result property="cno"    column="cno"    />
+        <result property="party1Type"    column="party1_type"    />
+        <result property="party1Name"    column="party1_name"    />
+        <result property="party1Legal"    column="party1_legal"    />
+        <result property="party1Ccode"    column="party1_ccode"    />
+        <result property="party1Cttype"    column="party1_cttype"    />
+        <result property="party1Ctno"    column="party1_ctno"    />
+        <result property="party1ProxyName"    column="party1_proxy_name"    />
+        <result property="party1ProxySex"    column="party1_proxy_sex"    />
+        <result property="party1ProxyUnit"    column="party1_proxy_unit"    />
+        <result property="party1ProxyPhone"    column="party1_proxy_phone"    />
+        <result property="party1Sex"    column="party1_sex"    />
+        <result property="party1Nature"    column="party1_nature"    />
+        <result property="party1Age"    column="party1_age"    />
+        <result property="party1Birthday"    column="party1_birthday"    />
+        <result property="party1Job"    column="party1_job"    />
+        <result property="party1Phone"    column="party1_phone"    />
+        <result property="party1Native"    column="party1_native"    />
+        <result property="party1Edution"    column="party1_edution"    />
+        <result property="party1Address"    column="party1_address"    />
+        <result property="party2Type"    column="party2_type"    />
+        <result property="party2Name"    column="party2_name"    />
+        <result property="party2Legal"    column="party2_legal"    />
+        <result property="party2Ccode"    column="party2_ccode"    />
+        <result property="party2Cttype"    column="party2_cttype"    />
+        <result property="party2Ctno"    column="party2_ctno"    />
+        <result property="party2ProxyName"    column="party2_proxy_name"    />
+        <result property="party2ProxySex"    column="party2_proxy_sex"    />
+        <result property="party2ProxyUnit"    column="party2_proxy_unit"    />
+        <result property="party2ProxyPhone"    column="party2_proxy_phone"    />
+        <result property="party2Sex"    column="party2_sex"    />
+        <result property="party2Nature"    column="party2_nature"    />
+        <result property="party2Age"    column="party2_age"    />
+        <result property="party2Birthday"    column="party2_birthday"    />
+        <result property="party2Job"    column="party2_job"    />
+        <result property="party2Phone"    column="party2_phone"    />
+        <result property="party2Native"    column="party2_native"    />
+        <result property="party2Edution"    column="party2_edution"    />
+        <result property="party2Address"    column="party2_address"    />
+        <result property="committee"    column="committee"    />
+        <result property="disputeType"    column="dispute_type"    />
+        <result property="caseSource"    column="case_source"    />
+        <result property="caseLevel"    column="case_level"    />
+        <result property="inputor"    column="inputor"    />
+        <result property="inputorName"    column="inputor_name"    />
+        <result property="mediator"    column="mediator"    />
+        <result property="mediatorName"    column="mediator_name"    />
+        <result property="introduction"    column="introduction"    />
+        <result property="acceptDate"    column="accept_date"    />
+        <result property="completed"    column="completed"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="ext1"    column="ext1"    />
+    </resultMap>
+
+    <sql id="selectBizCaseVo">
+        select c.*, u1.nick_name as inputor_name, u2.nick_name as mediator_name
+        from biz_case c
+        left join sys_user u1 on u1.user_id = c.inputor
+        left join sys_user u2 on u2.user_id = c.mediator
+    </sql>
+
+    <select id="selectBizCaseList" parameterType="BizCase" resultMap="BizCaseResult">
+        <include refid="selectBizCaseVo"/>
+        <where>
+            <if test="cno != null  and cno != ''"> and cno = #{cno}</if>
+            <if test="party1Type != null  and party1Type != ''"> and party1_type = #{party1Type}</if>
+            <if test="party1Name != null  and party1Name != ''"> and party1_name like concat('%', #{party1Name}, '%')</if>
+            <if test="party1Legal != null  and party1Legal != ''"> and party1_legal = #{party1Legal}</if>
+            <if test="party1Ccode != null  and party1Ccode != ''"> and party1_ccode = #{party1Ccode}</if>
+            <if test="party1Cttype != null  and party1Cttype != ''"> and party1_cttype = #{party1Cttype}</if>
+            <if test="party1Ctno != null  and party1Ctno != ''"> and party1_ctno = #{party1Ctno}</if>
+            <if test="party1ProxyName != null  and party1ProxyName != ''"> and party1_proxy_name like concat('%', #{party1ProxyName}, '%')</if>
+            <if test="party1ProxySex != null  and party1ProxySex != ''"> and party1_proxy_sex = #{party1ProxySex}</if>
+            <if test="party1ProxyUnit != null  and party1ProxyUnit != ''"> and party1_proxy_unit = #{party1ProxyUnit}</if>
+            <if test="party1ProxyPhone != null  and party1ProxyPhone != ''"> and party1_proxy_phone = #{party1ProxyPhone}</if>
+            <if test="party1Sex != null  and party1Sex != ''"> and party1_sex = #{party1Sex}</if>
+            <if test="party1Nature != null  and party1Nature != ''"> and party1_nature = #{party1Nature}</if>
+            <if test="party1Age != null  and party1Age != ''"> and party1_age = #{party1Age}</if>
+            <if test="party1Birthday != null  and party1Birthday != ''"> and party1_birthday = #{party1Birthday}</if>
+            <if test="party1Job != null  and party1Job != ''"> and party1_job = #{party1Job}</if>
+            <if test="party1Phone != null  and party1Phone != ''"> and party1_phone = #{party1Phone}</if>
+            <if test="party1Native != null  and party1Native != ''"> and party1_native = #{party1Native}</if>
+            <if test="party1Edution != null  and party1Edution != ''"> and party1_edution = #{party1Edution}</if>
+            <if test="party1Address != null  and party1Address != ''"> and party1_address = #{party1Address}</if>
+            <if test="party2Type != null  and party2Type != ''"> and party2_type = #{party2Type}</if>
+            <if test="party2Name != null  and party2Name != ''"> and party2_name like concat('%', #{party2Name}, '%')</if>
+            <if test="party2Legal != null  and party2Legal != ''"> and party2_legal = #{party2Legal}</if>
+            <if test="party2Ccode != null  and party2Ccode != ''"> and party2_ccode = #{party2Ccode}</if>
+            <if test="party2Cttype != null  and party2Cttype != ''"> and party2_cttype = #{party2Cttype}</if>
+            <if test="party2Ctno != null  and party2Ctno != ''"> and party2_ctno = #{party2Ctno}</if>
+            <if test="party2ProxyName != null  and party2ProxyName != ''"> and party2_proxy_name like concat('%', #{party2ProxyName}, '%')</if>
+            <if test="party2ProxySex != null  and party2ProxySex != ''"> and party2_proxy_sex = #{party2ProxySex}</if>
+            <if test="party2ProxyUnit != null  and party2ProxyUnit != ''"> and party2_proxy_unit = #{party2ProxyUnit}</if>
+            <if test="party2ProxyPhone != null  and party2ProxyPhone != ''"> and party2_proxy_phone = #{party2ProxyPhone}</if>
+            <if test="party2Sex != null  and party2Sex != ''"> and party2_sex = #{party2Sex}</if>
+            <if test="party2Nature != null  and party2Nature != ''"> and party2_nature = #{party2Nature}</if>
+            <if test="party2Age != null  and party2Age != ''"> and party2_age = #{party2Age}</if>
+            <if test="party2Birthday != null  and party2Birthday != ''"> and party2_birthday = #{party2Birthday}</if>
+            <if test="party2Job != null  and party2Job != ''"> and party2_job = #{party2Job}</if>
+            <if test="party2Phone != null  and party2Phone != ''"> and party2_phone = #{party2Phone}</if>
+            <if test="party2Native != null  and party2Native != ''"> and party2_native = #{party2Native}</if>
+            <if test="party2Edution != null  and party2Edution != ''"> and party2_edution = #{party2Edution}</if>
+            <if test="party2Address != null  and party2Address != ''"> and party2_address = #{party2Address}</if>
+            <if test="committee != null  and committee != ''"> and committee = #{committee}</if>
+            <if test="disputeType != null  and disputeType != ''"> and dispute_type = #{disputeType}</if>
+            <if test="caseSource != null  and caseSource != ''"> and case_source = #{caseSource}</if>
+            <if test="caseLevel != null  and caseLevel != ''"> and case_level = #{caseLevel}</if>
+            <if test="inputor != null  and inputor != ''"> and inputor = #{inputor}</if>
+            <if test="mediator != null  and mediator != ''"> and mediator = #{mediator}</if>
+            <if test="introduction != null  and introduction != ''"> and introduction = #{introduction}</if>
+            <if test="acceptDate != null "> and accept_date = #{acceptDate}</if>
+            <if test="completed != null "> and completed = #{completed}</if>
+            <if test="ext1 != null  and ext1 != ''"> and ext1 = #{ext1}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectBizCaseById" parameterType="String" resultMap="BizCaseResult">
+        select c.*, u1.nick_name as inputor_name, u2.nick_name as mediator_name
+        from biz_case c
+        left join sys_user u1 on u1.user_id = c.inputor
+        left join sys_user u2 on u2.user_id = c.mediator
+        where id = #{id}
+    </select>
+
+    <select id="queryuserByParty1CcodeAndParty2Ccode" parameterType="String" resultMap="BizCaseResult">
+        select * from biz_case where (party1_ccode = #{password } or party2_ccode = #{password })
+    </select>
+
+    <select id="queryuserByParty1CtnoAndParty2Ctno" parameterType="String" resultMap="BizCaseResult">
+        select * from biz_case where (party1_ctno = #{password } or party2_ctno = #{password })
+    </select>
+
+    <insert id="insertBizCase" parameterType="BizCase">
+        insert into biz_case
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="cno != null">cno,</if>
+            <if test="party1Type != null">party1_type,</if>
+            <if test="party1Name != null">party1_name,</if>
+            <if test="party1Legal != null">party1_legal,</if>
+            <if test="party1Ccode != null">party1_ccode,</if>
+            <if test="party1Cttype != null">party1_cttype,</if>
+            <if test="party1Ctno != null">party1_ctno,</if>
+            <if test="party1ProxyName != null">party1_proxy_name,</if>
+            <if test="party1ProxySex != null">party1_proxy_sex,</if>
+            <if test="party1ProxyUnit != null">party1_proxy_unit,</if>
+            <if test="party1ProxyPhone != null">party1_proxy_phone,</if>
+            <if test="party1Sex != null">party1_sex,</if>
+            <if test="party1Nature != null">party1_nature,</if>
+            <if test="party1Age != null">party1_age,</if>
+            <if test="party1Birthday != null">party1_birthday,</if>
+            <if test="party1Job != null">party1_job,</if>
+            <if test="party1Phone != null">party1_phone,</if>
+            <if test="party1Native != null">party1_native,</if>
+            <if test="party1Edution != null">party1_edution,</if>
+            <if test="party1Address != null">party1_address,</if>
+            <if test="party2Type != null">party2_type,</if>
+            <if test="party2Name != null">party2_name,</if>
+            <if test="party2Legal != null">party2_legal,</if>
+            <if test="party2Ccode != null">party2_ccode,</if>
+            <if test="party2Cttype != null">party2_cttype,</if>
+            <if test="party2Ctno != null">party2_ctno,</if>
+            <if test="party2ProxyName != null">party2_proxy_name,</if>
+            <if test="party2ProxySex != null">party2_proxy_sex,</if>
+            <if test="party2ProxyUnit != null">party2_proxy_unit,</if>
+            <if test="party2ProxyPhone != null">party2_proxy_phone,</if>
+            <if test="party2Sex != null">party2_sex,</if>
+            <if test="party2Nature != null">party2_nature,</if>
+            <if test="party2Age != null">party2_age,</if>
+            <if test="party2Birthday != null">party2_birthday,</if>
+            <if test="party2Job != null">party2_job,</if>
+            <if test="party2Phone != null">party2_phone,</if>
+            <if test="party2Native != null">party2_native,</if>
+            <if test="party2Edution != null">party2_edution,</if>
+            <if test="party2Address != null">party2_address,</if>
+            <if test="committee != null">committee,</if>
+            <if test="disputeType != null">dispute_type,</if>
+            <if test="caseSource != null">case_source,</if>
+            <if test="caseLevel != null">case_level,</if>
+            <if test="inputor != null">inputor,</if>
+            <if test="mediator != null">mediator,</if>
+            <if test="introduction != null">introduction,</if>
+            <if test="acceptDate != null">accept_date,</if>
+            <if test="completed != null">completed,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="ext1 != null">ext1,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="cno != null">#{cno},</if>
+            <if test="party1Type != null">#{party1Type},</if>
+            <if test="party1Name != null">#{party1Name},</if>
+            <if test="party1Legal != null">#{party1Legal},</if>
+            <if test="party1Ccode != null">#{party1Ccode},</if>
+            <if test="party1Cttype != null">#{party1Cttype},</if>
+            <if test="party1Ctno != null">#{party1Ctno},</if>
+            <if test="party1ProxyName != null">#{party1ProxyName},</if>
+            <if test="party1ProxySex != null">#{party1ProxySex},</if>
+            <if test="party1ProxyUnit != null">#{party1ProxyUnit},</if>
+            <if test="party1ProxyPhone != null">#{party1ProxyPhone},</if>
+            <if test="party1Sex != null">#{party1Sex},</if>
+            <if test="party1Nature != null">#{party1Nature},</if>
+            <if test="party1Age != null">#{party1Age},</if>
+            <if test="party1Birthday != null">#{party1Birthday},</if>
+            <if test="party1Job != null">#{party1Job},</if>
+            <if test="party1Phone != null">#{party1Phone},</if>
+            <if test="party1Native != null">#{party1Native},</if>
+            <if test="party1Edution != null">#{party1Edution},</if>
+            <if test="party1Address != null">#{party1Address},</if>
+            <if test="party2Type != null">#{party2Type},</if>
+            <if test="party2Name != null">#{party2Name},</if>
+            <if test="party2Legal != null">#{party2Legal},</if>
+            <if test="party2Ccode != null">#{party2Ccode},</if>
+            <if test="party2Cttype != null">#{party2Cttype},</if>
+            <if test="party2Ctno != null">#{party2Ctno},</if>
+            <if test="party2ProxyName != null">#{party2ProxyName},</if>
+            <if test="party2ProxySex != null">#{party2ProxySex},</if>
+            <if test="party2ProxyUnit != null">#{party2ProxyUnit},</if>
+            <if test="party2ProxyPhone != null">#{party2ProxyPhone},</if>
+            <if test="party2Sex != null">#{party2Sex},</if>
+            <if test="party2Nature != null">#{party2Nature},</if>
+            <if test="party2Age != null">#{party2Age},</if>
+            <if test="party2Birthday != null">#{party2Birthday},</if>
+            <if test="party2Job != null">#{party2Job},</if>
+            <if test="party2Phone != null">#{party2Phone},</if>
+            <if test="party2Native != null">#{party2Native},</if>
+            <if test="party2Edution != null">#{party2Edution},</if>
+            <if test="party2Address != null">#{party2Address},</if>
+            <if test="committee != null">#{committee},</if>
+            <if test="disputeType != null">#{disputeType},</if>
+            <if test="caseSource != null">#{caseSource},</if>
+            <if test="caseLevel != null">#{caseLevel},</if>
+            <if test="inputor != null">#{inputor},</if>
+            <if test="mediator != null">#{mediator},</if>
+            <if test="introduction != null">#{introduction},</if>
+            <if test="acceptDate != null">#{acceptDate},</if>
+            <if test="completed != null">#{completed},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="ext1 != null">#{ext1},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizCase" parameterType="BizCase">
+        update biz_case
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cno != null">cno = #{cno},</if>
+            <if test="party1Type != null">party1_type = #{party1Type},</if>
+            <if test="party1Name != null">party1_name = #{party1Name},</if>
+            <if test="party1Legal != null">party1_legal = #{party1Legal},</if>
+            <if test="party1Ccode != null">party1_ccode = #{party1Ccode},</if>
+            <if test="party1Cttype != null">party1_cttype = #{party1Cttype},</if>
+            <if test="party1Ctno != null">party1_ctno = #{party1Ctno},</if>
+            <if test="party1ProxyName != null">party1_proxy_name = #{party1ProxyName},</if>
+            <if test="party1ProxySex != null">party1_proxy_sex = #{party1ProxySex},</if>
+            <if test="party1ProxyUnit != null">party1_proxy_unit = #{party1ProxyUnit},</if>
+            <if test="party1ProxyPhone != null">party1_proxy_phone = #{party1ProxyPhone},</if>
+            <if test="party1Sex != null">party1_sex = #{party1Sex},</if>
+            <if test="party1Nature != null">party1_nature = #{party1Nature},</if>
+            <if test="party1Age != null">party1_age = #{party1Age},</if>
+            <if test="party1Birthday != null">party1_birthday = #{party1Birthday},</if>
+            <if test="party1Job != null">party1_job = #{party1Job},</if>
+            <if test="party1Phone != null">party1_phone = #{party1Phone},</if>
+            <if test="party1Native != null">party1_native = #{party1Native},</if>
+            <if test="party1Edution != null">party1_edution = #{party1Edution},</if>
+            <if test="party1Address != null">party1_address = #{party1Address},</if>
+            <if test="party2Type != null">party2_type = #{party2Type},</if>
+            <if test="party2Name != null">party2_name = #{party2Name},</if>
+            <if test="party2Legal != null">party2_legal = #{party2Legal},</if>
+            <if test="party2Ccode != null">party2_ccode = #{party2Ccode},</if>
+            <if test="party2Cttype != null">party2_cttype = #{party2Cttype},</if>
+            <if test="party2Ctno != null">party2_ctno = #{party2Ctno},</if>
+            <if test="party2ProxyName != null">party2_proxy_name = #{party2ProxyName},</if>
+            <if test="party2ProxySex != null">party2_proxy_sex = #{party2ProxySex},</if>
+            <if test="party2ProxyUnit != null">party2_proxy_unit = #{party2ProxyUnit},</if>
+            <if test="party2ProxyPhone != null">party2_proxy_phone = #{party2ProxyPhone},</if>
+            <if test="party2Sex != null">party2_sex = #{party2Sex},</if>
+            <if test="party2Nature != null">party2_nature = #{party2Nature},</if>
+            <if test="party2Age != null">party2_age = #{party2Age},</if>
+            <if test="party2Birthday != null">party2_birthday = #{party2Birthday},</if>
+            <if test="party2Job != null">party2_job = #{party2Job},</if>
+            <if test="party2Phone != null">party2_phone = #{party2Phone},</if>
+            <if test="party2Native != null">party2_native = #{party2Native},</if>
+            <if test="party2Edution != null">party2_edution = #{party2Edution},</if>
+            <if test="party2Address != null">party2_address = #{party2Address},</if>
+            <if test="committee != null">committee = #{committee},</if>
+            <if test="disputeType != null">dispute_type = #{disputeType},</if>
+            <if test="caseSource != null">case_source = #{caseSource},</if>
+            <if test="caseLevel != null">case_level = #{caseLevel},</if>
+            <if test="inputor != null">inputor = #{inputor},</if>
+            <if test="mediator != null">mediator = #{mediator},</if>
+            <if test="introduction != null">introduction = #{introduction},</if>
+            <if test="acceptDate != null">accept_date = #{acceptDate},</if>
+            <if test="completed != null">completed = #{completed},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="ext1 != null">ext1 = #{ext1},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizCaseById" parameterType="String">
+        delete from biz_case where id = #{id}
+    </delete>
+
+    <delete id="deleteBizCaseByIds" parameterType="String">
+        delete from biz_case where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizDocVisitrecordMapper">
+
+    <resultMap type="BizDocVisitrecord" id="BizDocVisitrecordResult">
+        <result property="id" column="id"/>
+        <result property="caseid" column="caseid"/>
+        <result property="sno" column="sno"/>
+        <result property="parter" column="parter"/>
+        <result property="reason" column="reason"/>
+        <result property="dtime" column="dtime"/>
+        <result property="contents" column="contents"/>
+        <result property="visitorsign" column="visitorsign"/>
+        <result property="visitorfinger" column="visitorfinger"/>
+        <result property="visitdate" column="visitdate"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectBizDocVisitrecordVo">
+        select id, caseid, sno, parter, reason, dtime, contents, visitorsign, visitorfinger, visitdate, remark, create_by, create_time, update_by, update_time from biz_doc_visitrecord
+    </sql>
+
+    <select id="selectBizDocVisitrecordList" parameterType="BizDocVisitrecord" resultMap="BizDocVisitrecordResult">
+        <include refid="selectBizDocVisitrecordVo"/>
+        <where>
+            <if test="caseid != null  and caseid != ''">and caseid = #{caseid}</if>
+            <if test="sno != null  and sno != ''">and sno = #{sno}</if>
+            <if test="parter != null  and parter != ''">and parter = #{parter}</if>
+            <if test="reason != null  and reason != ''">and reason = #{reason}</if>
+            <if test="dtime != null  and dtime != ''">and dtime = #{dtime}</if>
+            <if test="contents != null  and contents != ''">and contents = #{contents}</if>
+            <if test="visitorsign != null  and visitorsign != ''">and visitorsign = #{visitorsign}</if>
+            <if test="visitorfinger != null  and visitorfinger != ''">and visitorfinger = #{visitorfinger}</if>
+            <if test="visitdate != null  and visitdate != ''">and visitdate = #{visitdate}</if>
+        </where>
+    </select>
+
+    <select id="selectBizDocVisitrecordById" parameterType="String" resultMap="BizDocVisitrecordResult">
+        <include refid="selectBizDocVisitrecordVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selecttable6CaseId" parameterType="String" resultMap="BizDocVisitrecordResult">
+        <include refid="selectBizDocVisitrecordVo"/>
+        where caseid = #{caseid}
+    </select>
+
+
+    <insert id="insertBizDocVisitrecord" parameterType="BizDocVisitrecord">
+        insert into biz_doc_visitrecord
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseid != null">caseid,</if>
+            <if test="sno != null">sno,</if>
+            <if test="parter != null">parter,</if>
+            <if test="reason != null">reason,</if>
+            <if test="dtime != null">dtime,</if>
+            <if test="contents != null">contents,</if>
+            <if test="visitorsign != null">visitorsign,</if>
+            <if test="visitorfinger != null">visitorfinger,</if>
+            <if test="visitdate != null">visitdate,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseid != null">#{caseid},</if>
+            <if test="sno != null">#{sno},</if>
+            <if test="parter != null">#{parter},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="dtime != null">#{dtime},</if>
+            <if test="contents != null">#{contents},</if>
+            <if test="visitorsign != null">#{visitorsign},</if>
+            <if test="visitorfinger != null">#{visitorfinger},</if>
+            <if test="visitdate != null">#{visitdate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizDocVisitrecord" parameterType="BizDocVisitrecord">
+        update biz_doc_visitrecord
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseid != null">caseid = #{caseid},</if>
+            <if test="sno != null">sno = #{sno},</if>
+            <if test="parter != null">parter = #{parter},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="dtime != null">dtime = #{dtime},</if>
+            <if test="contents != null">contents = #{contents},</if>
+            <if test="visitorsign != null">visitorsign = #{visitorsign},</if>
+            <if test="visitorfinger != null">visitorfinger = #{visitorfinger},</if>
+            <if test="visitdate != null">visitdate = #{visitdate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizDocVisitrecordById" parameterType="String">
+        delete from biz_doc_visitrecord where id = #{id}
+    </delete>
+
+    <delete id="deleteBizDocVisitrecordByIds" parameterType="String">
+        delete from biz_doc_visitrecord where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

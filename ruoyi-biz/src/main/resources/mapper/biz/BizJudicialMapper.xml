@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizJudicialMapper">
+    
+    <resultMap type="BizJudicial" id="BizJudicialResult">
+        <result property="judicialId"    column="judicial_id"    />
+        <result property="judicialTitle"    column="judicial_title"    />
+        <result property="applicantType"    column="applicant_type"     />
+        <result property="applicantName"    column="applicant_name"    />
+        <result property="applicantSex"    column="applicant_sex"    />
+        <result property="applicantNation"  column="applicant_nation" />
+        <result property="applicantBirthday"    column="applicant_birthday" />
+        <result property="applicantNative"  column="applicant_native" />
+        <result property="applicantEdution" column="applicant_edution" />
+        <result property="applicantJob"     column="applicant_job" />
+        <result property="applicantCardtype"    column="applicant_cardtype"    />
+        <result property="applicantId"    column="applicant_id"    />
+        <result property="applicantCode"    column="applicant_code" />
+        <result property="applicantLegal"   column="applicant_legal" />
+        <result property="applicantPhone"    column="applicant_phone"    />
+        <result property="applicantAddress"    column="applicant_address"    />
+        <result property="applicantIdcard1"    column="applicant_idcard1"    />
+        <result property="applicantIdcard2"    column="applicant_idcard2"    />
+        <result property="respondentType"    column="respondent_type"     />
+        <result property="respondentName"    column="respondent_name"    />
+        <result property="respondentSex"    column="respondent_sex"    />
+        <result property="respondentNation"  column="respondent_nation" />
+        <result property="respondentBirthday"    column="respondent_birthday" />
+        <result property="respondentNative"  column="respondent_native" />
+        <result property="respondentEdution" column="respondent_edution" />
+        <result property="respondentJob"     column="respondent_job" />
+        <result property="respondentCardtype"    column="respondent_cardtype"    />
+        <result property="respondentId"    column="respondent_id"    />
+        <result property="respondentCode"   column="respondent_code" />
+        <result property="respondentLegal"  column="respondent_legal" />
+        <result property="respondentPhone"    column="respondent_phone"    />
+        <result property="respondentAddress"    column="respondent_address"    />
+        <result property="respondentIdcard1"    column="respondent_idcard1"    />
+        <result property="respondentIdcard2"    column="respondent_idcard2"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="mediationFile"    column="mediation_file"    />
+        <result property="judicialFile"    column="judicial_file"    />
+        <result property="courtReceipt"    column="court_receipt"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectJudicialVo">
+        select judicial_id, judicial_title, applicant_type, applicant_name, applicant_sex, applicant_nation, applicant_birthday, applicant_native, applicant_edution, applicant_job, applicant_cardtype, applicant_id, applicant_code, applicant_legal, applicant_phone, applicant_address, applicant_idcard1, applicant_idcard2, respondent_type, respondent_name, respondent_sex, respondent_nation, respondent_birthday, respondent_native, respondent_edution, respondent_job, respondent_cardtype, respondent_id, respondent_code, respondent_legal, respondent_phone, respondent_address, respondent_idcard1, respondent_idcard2, status, remark, mediation_file, judicial_file, court_receipt, create_by, create_time, update_by, update_time from biz_judicial
+    </sql>
+
+    <select id="selectJudicialList" parameterType="BizJudicial" resultMap="BizJudicialResult">
+        <include refid="selectJudicialVo"/>
+        <where>  
+            <if test="judicialTitle != null  and judicialTitle != ''"> and judicial_title = #{judicialTitle}</if>
+            <if test="applicantType != null  and applicantType != ''"> and applicant_type = #{applicantType}</if>
+            <if test="applicantName != null  and applicantName != ''"> and applicant_name like concat('%', #{applicantName}, '%')</if>
+            <if test="applicantSex != null  and applicantSex != ''"> and applicant_sex = #{applicantSex}</if>
+            <if test="applicantNation != null  and applicantNation != ''"> and applicant_nation = #{applicantNation}</if>
+            <if test="applicantBirthday != null  and applicantBirthday != ''"> and applicant_birthday = #{applicantBirthday}</if>
+            <if test="applicantNative != null  and applicantNative != ''"> and applicant_native = #{applicantNative}</if>
+            <if test="applicantEdution != null  and applicantEdution != ''"> and applicant_edution = #{applicantEdution}</if>
+            <if test="applicantJob != null  and applicantJob != ''"> and applicant_job = #{applicantJob}</if>
+            <if test="applicantCardtype != null  and applicantCardtype != ''"> and applicant_cardtype = #{applicantCardtype}</if>
+            <if test="applicantId != null  and applicantId != ''"> and applicant_id = #{applicantId}</if>
+            <if test="applicantCode != null  and applicantCode != ''"> and applicant_code = #{applicantCode}</if>
+            <if test="applicantLegal != null  and applicantLegal != ''"> and applicant_legal = #{applicantLegal}</if>
+            <if test="applicantPhone != null  and applicantPhone != ''"> and applicant_phone = #{applicantPhone}</if>
+            <if test="applicantAddress != null  and applicantAddress != ''"> and applicant_address = #{applicantAddress}</if>
+            <if test="applicantIdcard1 != null  and applicantIdcard1 != ''"> and applicant_idcard1 = #{applicantIdcard1}</if>
+            <if test="applicantIdcard2 != null  and applicantIdcard2 != ''"> and applicant_idcard2 = #{applicantIdcard2}</if>
+            <if test="respondentType != null  and respondentType != ''"> and respondent_type = #{respondentType}</if>
+            <if test="respondentName != null  and respondentName != ''"> and respondent_name like concat('%', #{respondentName}, '%')</if>
+            <if test="respondentSex != null  and respondentSex != ''"> and respondent_sex = #{respondentSex}</if>
+            <if test="respondentNation != null  and respondentNation != ''"> and respondent_nation = #{respondentNation}</if>
+            <if test="respondentBirthday != null  and respondentBirthday != ''"> and respondent_birthday = #{respondentBirthday}</if>
+            <if test="respondentNative != null  and respondentNative != ''"> and respondent_native = #{respondentNative}</if>
+            <if test="respondentEdution != null  and respondentEdution != ''"> and respondent_edution = #{respondentEdution}</if>
+            <if test="respondentJob != null  and respondentJob != ''"> and respondent_job = #{respondentJob}</if>
+            <if test="respondentCardtype != null  and respondentCardtype != ''"> and respondent_cardtype = #{respondentCardtype}</if>
+            <if test="respondentId != null  and respondentId != ''"> and respondent_id = #{respondentId}</if>
+            <if test="respondentCode != null  and respondentCode != ''"> and respondent_code = #{respondentCode}</if>
+            <if test="respondentLegal != null  and respondentLegal != ''"> and respondent_legal = #{respondentLegal}</if>
+            <if test="respondentPhone != null  and respondentPhone != ''"> and respondent_phone = #{respondentPhone}</if>
+            <if test="respondentAddress != null  and respondentAddress != ''"> and respondent_address = #{respondentAddress}</if>
+            <if test="respondentIdcard1 != null  and respondentIdcard1 != ''"> and respondent_idcard1 = #{respondentIdcard1}</if>
+            <if test="respondentIdcard2 != null  and respondentIdcard2 != ''"> and respondent_idcard2 = #{respondentIdcard2}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="mediationFile != null  and mediationFile != ''"> and mediation_file = #{mediationFile}</if>
+            <if test="judicialFile != null  and judicialFile != ''"> and judicial_file = #{judicialFile}</if>
+            <if test="courtReceipt != null  and courtReceipt != ''"> and court_receipt = #{courtReceipt}</if>
+            <if test="userName != null and userName != ''">
+                and applicant_name like concat('%', #{userName}, '%') or respondent_name like concat('%', #{userName}, '%')
+            </if>
+            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+                AND date_format(create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
+            </if>
+            <if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+                AND date_format(create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectJudicialByJudicialId" parameterType="Long" resultMap="BizJudicialResult">
+        <include refid="selectJudicialVo"/>
+        where judicial_id = #{judicialId}
+    </select>
+        
+    <insert id="insertJudicial" parameterType="BizJudicial" useGeneratedKeys="true" keyProperty="judicialId">
+        insert into biz_judicial
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="judicialTitle != null">judicial_title,</if>
+            <if test="applicantType != null">applicant_type,</if>
+            <if test="applicantName != null">applicant_name,</if>
+            <if test="applicantSex != null">applicant_sex,</if>
+            <if test="applicantNation != null">applicant_nation,</if>
+            <if test="applicantBirthday != null">applicant_birthday,</if>
+            <if test="applicantNative != null">applicant_native,</if>
+            <if test="applicantEdution != null">applicant_edution,</if>
+            <if test="applicantJob != null">applicant_job,</if>
+            <if test="applicantCardtype != null">applicant_cardtype,</if>
+            <if test="applicantId != null">applicant_id,</if>
+            <if test="applicantCode != null">applicant_code,</if>
+            <if test="applicantLegal != null">applicant_legal,</if>
+            <if test="applicantPhone != null">applicant_phone,</if>
+            <if test="applicantAddress != null">applicant_address,</if>
+            <if test="applicantIdcard1 != null">applicant_idcard1,</if>
+            <if test="applicantIdcard2 != null">applicant_idcard2,</if>
+            <if test="respondentType != null">respondent_type,</if>
+            <if test="respondentName != null">respondent_name,</if>
+            <if test="respondentSex != null">respondent_sex,</if>
+            <if test="respondentNation != null">respondent_nation,</if>
+            <if test="respondentBirthday != null">respondent_birthday,</if>
+            <if test="respondentNative != null">respondent_native,</if>
+            <if test="respondentEdution != null">respondent_edution,</if>
+            <if test="respondentJob != null">respondent_job,</if>
+            <if test="respondentCardtype != null">respondent_cardtype,</if>
+            <if test="respondentId != null">respondent_id,</if>
+            <if test="respondentCode != null">respondent_code,</if>
+            <if test="respondentLegal != null">respondent_legal,</if>
+            <if test="respondentPhone != null">respondent_phone,</if>
+            <if test="respondentAddress != null">respondent_address,</if>
+            <if test="respondentIdcard1 != null">respondent_idcard1,</if>
+            <if test="respondentIdcard2 != null">respondent_idcard2,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="mediationFile != null and mediationFile != ''">mediation_file,</if>
+            <if test="judicialFile != null and judicialFile != ''">judicial_file,</if>
+            <if test="courtReceipt != null">court_receipt,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="judicialTitle != null">#{judicialTitle},</if>
+            <if test="applicantType != null">#{applicantType},</if>
+            <if test="applicantName != null">#{applicantName},</if>
+            <if test="applicantSex != null">#{applicantSex},</if>
+            <if test="applicantNation != null">#{applicantNation},</if>
+            <if test="applicantBirthday != null">#{applicantBirthday},</if>
+            <if test="applicantNative != null">#{applicantNative},</if>
+            <if test="applicantEdution != null">#{applicantEdution},</if>
+            <if test="applicantJob != null">#{applicantJob},</if>
+            <if test="applicantCardtype != null">#{applicantCardtype},</if>
+            <if test="applicantId != null">#{applicantId},</if>
+            <if test="applicantCode != null">#{applicantCode},</if>
+            <if test="applicantLegal != null">#{applicantLegal},</if>
+            <if test="applicantPhone != null">#{applicantPhone},</if>
+            <if test="applicantAddress != null">#{applicantAddress},</if>
+            <if test="applicantIdcard1 != null">#{applicantIdcard1},</if>
+            <if test="applicantIdcard2 != null">#{applicantIdcard2},</if>
+            <if test="respondentType != null">#{respondentType},</if>
+            <if test="respondentName != null">#{respondentName},</if>
+            <if test="respondentSex != null">#{respondentSex},</if>
+            <if test="respondentNation != null">#{respondentNation},</if>
+            <if test="respondentBirthday != null">#{respondentBirthday},</if>
+            <if test="respondentNative != null">#{respondentNative},</if>
+            <if test="respondentEdution != null">#{respondentEdution},</if>
+            <if test="respondentJob != null">#{respondentJob},</if>
+            <if test="respondentCardtype != null">#{respondentCardtype},</if>
+            <if test="respondentId != null">#{respondentId},</if>
+            <if test="respondentCode != null">#{respondentCode},</if>
+            <if test="respondentLegal != null">#{respondentLegal},</if>
+            <if test="respondentPhone != null">#{respondentPhone},</if>
+            <if test="respondentAddress != null">#{respondentAddress},</if>
+            <if test="respondentIdcard1 != null">#{respondentIdcard1},</if>
+            <if test="respondentIdcard2 != null">#{respondentIdcard2},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="mediationFile != null and mediationFile != ''">#{mediationFile},</if>
+            <if test="judicialFile != null and judicialFile != ''">#{judicialFile},</if>
+            <if test="courtReceipt != null">#{courtReceipt},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateJudicial" parameterType="BizJudicial">
+        update biz_judicial
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="judicialTitle != null">judicial_title = #{judicialTitle},</if>
+            <if test="applicantType != null">applicant_type = #{applicantType},</if>
+            <if test="applicantName != null">applicant_name = #{applicantName},</if>
+            <if test="applicantSex != null">applicant_sex = #{applicantSex},</if>
+            <if test="applicantNation != null">applicant_nation = #{applicantNation},</if>
+            <if test="applicantBirthday != null">applicant_birthday = #{applicantBirthday},</if>
+            <if test="applicantNative != null">applicant_native = #{applicantNative},</if>
+            <if test="applicantEdution != null">applicant_edution = #{applicantEdution},</if>
+            <if test="applicantJob != null">applicant_job = #{applicantJob},</if>
+            <if test="applicantCardtype != null">applicant_cardtype = #{applicantCardtype},</if>
+            <if test="applicantId != null">applicant_id = #{applicantId},</if>
+            <if test="applicantCode != null">applicant_code = #{applicantCode},</if>
+            <if test="applicantLegal != null">applicant_legal = #{applicantLegal},</if>
+            <if test="applicantPhone != null">applicant_phone = #{applicantPhone},</if>
+            <if test="applicantAddress != null">applicant_address = #{applicantAddress},</if>
+            <if test="applicantIdcard1 != null">applicant_idcard1 = #{applicantIdcard1},</if>
+            <if test="applicantIdcard2 != null">applicant_idcard2 = #{applicantIdcard2},</if>
+            <if test="respondentType != null">respondent_type = #{respondentType},</if>
+            <if test="respondentName != null">respondent_name = #{respondentName},</if>
+            <if test="respondentSex != null">respondent_sex = #{respondentSex},</if>
+            <if test="respondentNation != null">respondent_nation = #{respondentNation},</if>
+            <if test="respondentBirthday != null">respondent_birthday = #{respondentBirthday},</if>
+            <if test="respondentNative != null">respondent_native = #{respondentNative},</if>
+            <if test="respondentEdution != null">respondent_edution = #{respondentEdution},</if>
+            <if test="respondentJob != null">respondent_job = #{respondentJob},</if>
+            <if test="respondentCardtype != null">respondent_cardtype = #{respondentCardtype},</if>
+            <if test="respondentId != null">respondent_id = #{respondentId},</if>
+            <if test="respondentCode != null">respondent_code = #{respondentCode},</if>
+            <if test="respondentLegal != null">respondent_legal = #{respondentLegal},</if>
+            <if test="respondentPhone != null">respondent_phone = #{respondentPhone},</if>
+            <if test="respondentAddress != null">respondent_address = #{respondentAddress},</if>
+            <if test="respondentIdcard1 != null">respondent_idcard1 = #{respondentIdcard1},</if>
+            <if test="respondentIdcard2 != null">respondent_idcard2 = #{respondentIdcard2},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="mediationFile != null and mediationFile != ''">mediation_file = #{mediationFile},</if>
+            <if test="judicialFile != null and judicialFile != ''">judicial_file = #{judicialFile},</if>
+            <if test="courtReceipt != null">court_receipt = #{courtReceipt},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where judicial_id = #{judicialId}
+    </update>
+
+    <delete id="deleteJudicialByJudicialId" parameterType="Long">
+        delete from biz_judicial where judicial_id = #{judicialId}
+    </delete>
+
+    <delete id="deleteJudicialByJudicialIds" parameterType="String">
+        delete from biz_judicial where judicial_id in
+        <foreach item="judicialId" collection="array" open="(" separator="," close=")">
+            #{judicialId}
+        </foreach>
+    </delete>
+</mapper>

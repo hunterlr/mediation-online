@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizDocSignatureMapper">
+
+    <resultMap type="BizDocSignature" id="BizDocSignatureResult">
+        <result property="id" column="id"/>
+        <result property="caseid" column="caseid"/>
+        <result property="docid" column="docid"/>
+        <result property="userid" column="userid"/>
+        <result property="sign" column="sign"/>
+        <result property="remark" column="remark"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectBizDocSignatureVo">
+        select id, caseid, docid, userid, sign, remark, create_by, create_time, update_by, update_time from biz_doc_signature
+    </sql>
+
+    <select id="selectBizDocSignatureList" parameterType="BizDocSignature" resultMap="BizDocSignatureResult">
+        <include refid="selectBizDocSignatureVo"/>
+        <where>
+            <if test="caseid != null  and caseid != ''">and caseid = #{caseid}</if>
+            <if test="docid != null  and docid != ''">and docid = #{docid}</if>
+            <if test="userid != null  and userid != ''">and userid = #{userid}</if>
+            <if test="sign != null  and sign != ''">and sign = #{sign}</if>
+        </where>
+    </select>
+
+    <select id="selectBizDocSignatureById" parameterType="String" resultMap="BizDocSignatureResult">
+        <include refid="selectBizDocSignatureVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBizDocSignature" parameterType="BizDocSignature">
+        insert into biz_doc_signature
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseid != null">caseid,</if>
+            <if test="docid != null">docid,</if>
+            <if test="userid != null">userid,</if>
+            <if test="sign != null">sign,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseid != null">#{caseid},</if>
+            <if test="docid != null">#{docid},</if>
+            <if test="userid != null">#{userid},</if>
+            <if test="sign != null">#{sign},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizDocSignature" parameterType="BizDocSignature">
+        update biz_doc_signature
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseid != null">caseid = #{caseid},</if>
+            <if test="docid != null">docid = #{docid},</if>
+            <if test="userid != null">userid = #{userid},</if>
+            <if test="sign != null">sign = #{sign},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizDocSignatureById" parameterType="String">
+        delete from biz_doc_signature where id = #{id}
+    </delete>
+
+    <delete id="deleteBizDocSignatureByIds" parameterType="String">
+        delete from biz_doc_signature where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

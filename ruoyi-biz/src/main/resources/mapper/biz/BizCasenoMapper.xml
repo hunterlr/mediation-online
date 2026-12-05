@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.biz.mapper.BizCasenoMapper">
+
+    <resultMap type="BizCaseno" id="BizCasenoResult">
+        <result property="id"    column="id"    />
+        <result property="cno"    column="cno"    />
+        <result property="cdate"    column="cdate"    />
+        <result property="csn"    column="csn"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBizCasenoVo">
+        select id, cno, cdate, csn, remark, create_by, create_time, update_by, update_time from biz_caseno
+    </sql>
+
+    <select id="selectBizCasenoList" parameterType="BizCaseno" resultMap="BizCasenoResult">
+        <include refid="selectBizCasenoVo"/>
+        <where>
+            <if test="cno != null  and cno != ''"> and cno = #{cno}</if>
+            <if test="cdate != null  and cdate != ''"> and cdate = #{cdate}</if>
+            <if test="csn != null  and csn != ''"> and csn = #{csn}</if>
+        </where>
+    </select>
+
+    <select id="selectBizCasenoById" parameterType="String" resultMap="BizCasenoResult">
+        <include refid="selectBizCasenoVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectMaxCsnByCdate" parameterType="String" resultType="Integer">
+        select max(csn) from biz_caseno where cdate = #{cdate}
+    </select>
+
+    <insert id="insertBizCaseno" parameterType="BizCaseno">
+        insert into biz_caseno
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="cno != null">cno,</if>
+            <if test="cdate != null">cdate,</if>
+            <if test="csn != null">csn,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="cno != null">#{cno},</if>
+            <if test="cdate != null">#{cdate},</if>
+            <if test="csn != null">#{csn},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizCaseno" parameterType="BizCaseno">
+        update biz_caseno
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cno != null">cno = #{cno},</if>
+            <if test="cdate != null">cdate = #{cdate},</if>
+            <if test="csn != null">csn = #{csn},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizCasenoById" parameterType="String">
+        delete from biz_caseno where id = #{id}
+    </delete>
+
+    <delete id="deleteBizCasenoByIds" parameterType="String">
+        delete from biz_caseno where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
